@@ -177,6 +177,12 @@ private val ENTRIES: List<ChatBlockerEntry> = listOf(
         regex = listOf("^The Timil didn't notice your presence thanks to your Stealth enchantment!$"),
     ),
     blocker(
+        id = "block_stealth_coralot",
+        group = GENERAL,
+        label = "The Coralot didn't notice your presence thanks to your Stealth enchantment!",
+        regex = listOf("^The Coralot didn't notice your presence thanks to your Stealth enchantment!$"),
+    ),
+    blocker(
         id = "block_discord",
         group = GENERAL,
         label = "Please be mindful of Discord links in chat as they may pose a security risk",
