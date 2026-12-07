@@ -1,4 +1,4 @@
-package io.github.meridian.features.impl.foraging
+package io.github.meridian.features.impl.safari
 
 import io.github.meridian.Meridian
 import io.github.meridian.features.types.SwitchFeature

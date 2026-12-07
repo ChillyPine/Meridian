@@ -84,12 +84,12 @@ import io.github.meridian.features.impl.farming.SetSpawnKeybind
 import io.github.meridian.features.impl.farming.WarpBackToFarm
 import io.github.meridian.features.impl.foraging.BeeheemothQuickWarp
 import io.github.meridian.features.impl.foraging.BeeheemothWaypoints
-import io.github.meridian.features.impl.foraging.BoxBloodbat
+import io.github.meridian.features.impl.safari.BoxBloodbat
 import io.github.meridian.features.impl.foraging.BoxPangolins
 import io.github.meridian.features.impl.foraging.HoneyhiveWaypoints
-import io.github.meridian.features.impl.foraging.BoxShinyCritters
+import io.github.meridian.features.impl.safari.BoxShinyCritters
 import io.github.meridian.features.impl.foraging.BoxHideonsun
-import io.github.meridian.features.impl.foraging.ShinyCritterColor
+import io.github.meridian.features.impl.safari.ShinyCritterColor
 import io.github.meridian.features.impl.general.CoordsCommand
 import io.github.meridian.features.impl.general.DeveloperHUD
 import io.github.meridian.features.impl.general.EntityInspector
