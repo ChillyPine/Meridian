@@ -130,6 +130,7 @@ import io.github.meridian.features.impl.mining.BoxKeyGuardians
 import io.github.meridian.features.impl.mining.BoxLittleFoot
 import io.github.meridian.features.impl.safari.BoxHideonfloor
 import io.github.meridian.features.impl.safari.BoxHideonwall
+import io.github.meridian.features.impl.safari.HideyHoSolver
 import io.github.meridian.features.impl.vanilla.ChatEraser
 
 // Manifest of every feature in the mod — the only place that needs updating
@@ -300,6 +301,7 @@ object FeatureList {
         BoxHideonfloor,
         BoxBloodbat,
         BoxHideonwall,
+        HideyHoSolver,
 
         // ================================================== //
         //                      MINING                        //
