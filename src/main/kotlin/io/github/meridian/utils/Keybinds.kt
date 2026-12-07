@@ -23,25 +23,25 @@ object Keybinds {
     val beeheemothWarp = KeyMapping(
         "key.meridian.beeheemoth_warp",
         InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_H,
+        InputConstants.UNKNOWN.value,
         CATEGORY,
     )
     val pestSetSpawn = KeyMapping(
         "key.meridian.pest_set_spawn",
         InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_V,
+        InputConstants.UNKNOWN.value,
         CATEGORY,
     )
     val pestPlotTp = KeyMapping(
         "key.meridian.pest_quick_warp",
         InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_F,
+        InputConstants.UNKNOWN.value,
         CATEGORY,
     )
     val warpToFarm = KeyMapping(
         "key.meridian.back_to_farm",
         InputConstants.Type.KEYBOARD,
-        InputConstants.KEY_B,
+        InputConstants.UNKNOWN.value,
         CATEGORY,
     )
 
