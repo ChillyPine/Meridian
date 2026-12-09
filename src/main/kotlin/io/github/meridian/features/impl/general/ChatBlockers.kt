@@ -168,7 +168,7 @@ private val ENTRIES: List<ChatBlockerEntry> = listOf(
         id = "block_stealth_enchant",
         group = GENERAL,
         label = "The [MOB] didn't notice your presence thanks to your Stealth enchantment!",
-        regex = listOf("^The \w+ didn't notice your presence thanks to your Stealth enchantment!$"),
+        regex = listOf("^The \\w+ didn't notice your presence thanks to your Stealth enchantment!$"),
     ),
     blocker(
         id = "block_discord",
