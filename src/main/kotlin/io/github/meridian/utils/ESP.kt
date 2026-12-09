@@ -63,9 +63,9 @@ object ESP {
     }
 
     /** Wireframe box around the entity's interpolated bounding box. */
-    fun drawBox(ctx: LevelRenderContext, entity: Entity, argb: Int, depth: Boolean = ESP.depth) {
+    fun drawBox(ctx: LevelRenderContext, entity: Entity, argb: Int, depth: Boolean = ESP.depth, lineWidth: Float = 2f) {
         val bb = renderBoundingBox(entity)
-        drawBoxAt(ctx, bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, argb, depth)
+        drawBoxAt(ctx, bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, argb, depth, lineWidth)
     }
 
     /** Filled translucent box plus a wireframe edge. */
@@ -90,12 +90,13 @@ object ESP {
         yOffset: Double = 0.0,
         argb: Int,
         depth: Boolean = ESP.depth,
+        lineWidth: Float = 2f,
     ) {
         val p = entity.getPosition(partialTick())
         val cy = p.y + yOffset
         val hx = w / 2.0
         val hz = wz / 2.0
-        drawBoxAt(ctx, p.x - hx, cy, p.z - hz, p.x + hx, cy + h, p.z + hz, argb, depth)
+        drawBoxAt(ctx, p.x - hx, cy, p.z - hz, p.x + hx, cy + h, p.z + hz, argb, depth, lineWidth)
     }
 
     /** Fixed-size filled box variant of the above. */
@@ -463,13 +464,14 @@ object ESP {
         x1: Double, y1: Double, z1: Double,
         argb: Int,
         depth: Boolean,
+        lineWidth: Float = 2f,
     ) {
         val pose = ctx.poseStack()
         val cam = Meridian.mc.gameRenderer.mainCamera().position()
         pose.pushPose()
         pose.translate(-cam.x, -cam.y, -cam.z)
         ctx.submitNodeCollector().submitCustomGeometry(pose, linesType(depth)) { last, buf ->
-            drawWireBox(buf, last, x0.toFloat(), y0.toFloat(), z0.toFloat(), x1.toFloat(), y1.toFloat(), z1.toFloat(), argb)
+            drawWireBox(buf, last, x0.toFloat(), y0.toFloat(), z0.toFloat(), x1.toFloat(), y1.toFloat(), z1.toFloat(), argb, lineWidth)
         }
         pose.popPose()
     }
@@ -506,9 +508,9 @@ object ESP {
         x0: Float, y0: Float, z0: Float,
         x1: Float, y1: Float, z1: Float,
         argb: Int,
+        lw: Float,
     ) {
         val m = last.pose()
-        val lw = 2f
         fun line(ax: Float, ay: Float, az: Float, bx: Float, by: Float, bz: Float, nx: Float, ny: Float, nz: Float) {
             buf.addVertex(m, ax, ay, az).setColor(argb).setNormal(last, nx, ny, nz).setLineWidth(lw)
             buf.addVertex(m, bx, by, bz).setColor(argb).setNormal(last, nx, ny, nz).setLineWidth(lw)

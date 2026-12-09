@@ -46,9 +46,6 @@ object MeridianEvents {
     /** Game packets hooked in MixinClientPacketListener; fired on the client thread, before the packet is applied. */
     val packet = ListenerBus<Packet<*>>()
 
-    /** Like [packet], but fired after the packet has been applied (e.g. entity data already set). */
-    val packetApplied = ListenerBus<Packet<*>>()
-
     fun init() {
         LevelRenderEvents.COLLECT_SUBMITS.register { ctx -> render.fire(ctx) }
         ClientTickEvents.END_CLIENT_TICK.register { tick.fire(Unit) }

@@ -77,17 +77,12 @@ open class SwitchFeature(
     }
 
     /**
-     * Registers a callback for incoming packets of [type], attached only while active (and the
-     * [gate], if given). Only packet types hooked in MixinClientPacketListener are delivered.
+     * Registers a callback for incoming game packets of [type], attached only while active (and
+     * the [gate], if given). Runs on the client thread *before* the packet is applied. Only packet
+     * types hooked in MixinClientPacketListener are delivered.
      */
     protected fun <P : Packet<*>> onPacket(type: Class<P>, gate: State<Boolean>? = null, cb: (P) -> Unit) {
         val listener = BusListener(MeridianEvents.packet) { p: Packet<*> -> if (type.isInstance(p)) cb(type.cast(p)) }
-        children += listener.bind(effective(gate))
-    }
-
-    /** As [onPacket], but called after the packet has been applied to the world. */
-    protected fun <P : Packet<*>> onPacketApplied(type: Class<P>, gate: State<Boolean>? = null, cb: (P) -> Unit) {
-        val listener = BusListener(MeridianEvents.packetApplied) { p: Packet<*> -> if (type.isInstance(p)) cb(type.cast(p)) }
         children += listener.bind(effective(gate))
     }
 
