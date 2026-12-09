@@ -165,22 +165,10 @@ private val ENTRIES: List<ChatBlockerEntry> = listOf(
         regex = listOf("^You can disable this messaging by toggling (Lottery|Sky Mall) in your (/hotf!|/hotm!)$"),
     ),
     blocker(
-        id = "block_stealth_pangolin",
+        id = "block_stealth_enchant",
         group = GENERAL,
-        label = "The Pangolin didn't notice your presence thanks to your Stealth enchantment!",
-        regex = listOf("^The Pangolin didn't notice your presence thanks to your Stealth enchantment!$"),
-    ),
-    blocker(
-        id = "block_stealth_timil",
-        group = GENERAL,
-        label = "The Timil didn't notice your presence thanks to your Stealth enchantment!",
-        regex = listOf("^The Timil didn't notice your presence thanks to your Stealth enchantment!$"),
-    ),
-    blocker(
-        id = "block_stealth_coralot",
-        group = GENERAL,
-        label = "The Coralot didn't notice your presence thanks to your Stealth enchantment!",
-        regex = listOf("^The Coralot didn't notice your presence thanks to your Stealth enchantment!$"),
+        label = "The [MOB] didn't notice your presence thanks to your Stealth enchantment!",
+        regex = listOf("^The \w+ didn't notice your presence thanks to your Stealth enchantment!$"),
     ),
     blocker(
         id = "block_discord",
