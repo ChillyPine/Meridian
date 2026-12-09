@@ -29,6 +29,7 @@ class CategoryPanel(
         Category("Foraging", "Foraging"),
         Category("Safari", "Safari"),
         Category("Mining", "Mining"),
+        Category("Slayers", "Slayers"),
         Category("Events", "Events"),
         Category("Carry Helper", "Carry Helper"),
         Category("Vanilla", "Vanilla"),

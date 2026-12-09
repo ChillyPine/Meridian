@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
 import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.Packet
 import java.util.concurrent.CopyOnWriteArrayList
 
 /** An incoming game chat message: [text] has color codes stripped; [component] is the original. */
@@ -41,6 +42,12 @@ object MeridianEvents {
     val render = ListenerBus<LevelRenderContext>()
     val tick = ListenerBus<Unit>()
     val chat = ListenerBus<ChatMessage>()
+
+    /** Game packets hooked in MixinClientPacketListener; fired on the client thread, before the packet is applied. */
+    val packet = ListenerBus<Packet<*>>()
+
+    /** Like [packet], but fired after the packet has been applied (e.g. entity data already set). */
+    val packetApplied = ListenerBus<Packet<*>>()
 
     fun init() {
         LevelRenderEvents.COLLECT_SUBMITS.register { ctx -> render.fire(ctx) }

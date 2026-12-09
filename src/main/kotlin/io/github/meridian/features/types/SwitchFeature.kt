@@ -17,6 +17,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
+import net.minecraft.network.protocol.Packet
 
 open class SwitchFeature(
     name: String,
@@ -72,6 +73,21 @@ open class SwitchFeature(
         val listener = BusListener(MeridianEvents.chat) { m: ChatMessage ->
             if (!m.overlay || includeOverlay) cb(m.text, m.component, m.overlay)
         }
+        children += listener.bind(effective(gate))
+    }
+
+    /**
+     * Registers a callback for incoming packets of [type], attached only while active (and the
+     * [gate], if given). Only packet types hooked in MixinClientPacketListener are delivered.
+     */
+    protected fun <P : Packet<*>> onPacket(type: Class<P>, gate: State<Boolean>? = null, cb: (P) -> Unit) {
+        val listener = BusListener(MeridianEvents.packet) { p: Packet<*> -> if (type.isInstance(p)) cb(type.cast(p)) }
+        children += listener.bind(effective(gate))
+    }
+
+    /** As [onPacket], but called after the packet has been applied to the world. */
+    protected fun <P : Packet<*>> onPacketApplied(type: Class<P>, gate: State<Boolean>? = null, cb: (P) -> Unit) {
+        val listener = BusListener(MeridianEvents.packetApplied) { p: Packet<*> -> if (type.isInstance(p)) cb(type.cast(p)) }
         children += listener.bind(effective(gate))
     }
 
