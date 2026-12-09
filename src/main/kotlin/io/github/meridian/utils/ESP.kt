@@ -69,10 +69,10 @@ object ESP {
     }
 
     /** Filled translucent box plus a wireframe edge. */
-    fun drawFilled(ctx: LevelRenderContext, entity: Entity, argb: Int, depth: Boolean = ESP.depth) {
+    fun drawFilled(ctx: LevelRenderContext, entity: Entity, argb: Int, depth: Boolean = ESP.depth, lineWidth: Float = 2f) {
         val bb = renderBoundingBox(entity)
         drawFilledAt(ctx, bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, halfAlpha(argb), depth)
-        drawBoxAt(ctx, bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, argb, depth)
+        drawBoxAt(ctx, bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, argb, depth, lineWidth)
     }
 
     /**
