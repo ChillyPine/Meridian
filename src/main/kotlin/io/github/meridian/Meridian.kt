@@ -9,6 +9,7 @@ import io.github.meridian.features.impl.general.ChatBlockerRegistry
 import io.github.meridian.utils.ChatBlocker
 import io.github.meridian.utils.Keybinds
 import io.github.meridian.utils.NameGradients
+import io.github.meridian.utils.QuizAnswers
 import io.github.meridian.utils.F4State
 import io.github.meridian.utils.F5State
 import io.github.meridian.utils.F6State
@@ -30,6 +31,7 @@ object Meridian : ClientModInitializer {
         MeridianCommand.register()
         ChatBlocker.init()
         NameGradients.init()
+        QuizAnswers.init()
         TickScheduler.init()
         Keybinds.init()
         SkyblockLocation.init()

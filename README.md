@@ -79,8 +79,7 @@ Meridian is a client side Minecraft mod for Hypixel Skyblock primarily focused o
 - **Locked Chest Notification** — On screen notification for locked chests.
 - **Box Door Keys** — Boxes Wither / Blood keys.
 - **Play Sound on Key Drop** — Plays a sound when a door key drops.
-- **Quiz Progress HUD** — Displays live progress for the Quiz puzzle.
-- **Quiz Countdown** — Millisecond-precision countdown timer for the Quiz puzzle.
+- **Quiz Hud** — Combined Quiz HUD with optional countdown and correct-answer lines (answers pulled from GitHub).
 - **Blood Open** — Notifies when the Blood Door / Blood Room opens.
 - **Blood Full** — Notifies when the Blood Room reaches full mob count.
 - **Blood Cleared** — Notifies when the Blood Room has been cleared.
