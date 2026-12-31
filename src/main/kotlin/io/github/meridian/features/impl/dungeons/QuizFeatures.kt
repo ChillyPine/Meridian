@@ -5,6 +5,7 @@ import io.github.meridian.hud.HudElement
 import io.github.meridian.hud.HudManager
 import io.github.meridian.utils.DungeonState
 import io.github.meridian.utils.QuizAnswers
+import io.github.meridian.utils.modMessage
 
 // Combined quiz HUD: progress line, plus optional countdown and answer lines.
 object QuizHud : SwitchFeature(
@@ -24,13 +25,17 @@ object QuizHud : SwitchFeature(
 
     private var currentAnswers: List<String>? = null
     private var correctLetter: Char? = null
-    private var correctText: String? = null
+
+    // Question text as seen in chat (may span lines), for the "no answer" error.
+    private val questionLines = mutableListOf<String>()
+    private var collectingQuestion = false
 
     private val startRegex = Regex("^\\[STATUE] Oruo the Omniscient: I am Oruo the Omniscient\\. I have lived many lives\\. I have learned all there is to know\\.$")
     private val q1Regex = Regex("^\\[STATUE] Oruo the Omniscient: .+ answered Question #1 correctly!$")
     private val q2Regex = Regex("^\\[STATUE] Oruo the Omniscient: .+ answered Question #2 correctly!$")
     private val finalRegex = Regex("^\\[STATUE] Oruo the Omniscient: .+ answered the final question correctly!$")
     private val optionRegex = Regex("^([ⓐⓑⓒ])\\s*(.+)$")
+    private val questionHeaderRegex = Regex("^Question #\\d$")
 
     private val element = object : HudElement(
         id = "quiz_hud_combined",
@@ -66,7 +71,7 @@ object QuizHud : SwitchFeature(
 
             if (QuizHudAnswer.activeState.value) {
                 val letter = correctLetter
-                if (letter != null) lines += answerLine(letter, correctText)
+                if (letter != null) lines += answerLine(letter)
             }
 
             return lines
@@ -75,7 +80,7 @@ object QuizHud : SwitchFeature(
         override fun preview(): List<String> = buildList {
             add(progressLine(0))
             if (QuizHudTimer.enabled) add(timerLine(4000L))
-            if (QuizHudAnswer.enabled) add(answerLine('ⓑ', "New Necromancer"))
+            if (QuizHudAnswer.enabled) add(answerLine('ⓑ'))
         }
     }
 
@@ -98,13 +103,13 @@ object QuizHud : SwitchFeature(
     private fun readyLine(wastedMs: Long): String =
         "§b§lNext Question: §a§lReady §c§l(${wastedMs / 1000}s)"
 
-    private fun answerLine(letter: Char, text: String?): String {
+    private fun answerLine(letter: Char): String {
         val upper = when (letter) {
             'ⓐ' -> 'A'
             'ⓑ' -> 'B'
             else -> 'C'
         }
-        return "§a§lCorrect Answer: §f§l$upper" + (text?.let { " §7($it)" } ?: "")
+        return "§a§lCorrect Answer: §f§l$upper"
     }
 
     init {
@@ -140,27 +145,46 @@ object QuizHud : SwitchFeature(
     }
 
     private fun handleQuestionOrOption(text: String) {
-        val option = optionRegex.find(text)
-        if (option != null) {
-            val answers = currentAnswers ?: return
-            val optionText = option.groupValues[2].trim()
-            if (answers.any { it.equals(optionText, ignoreCase = true) }) {
-                correctLetter = option.groupValues[1][0]
-                correctText = optionText
-            }
+        if (questionHeaderRegex.matches(text)) {
+            clearAnswer()
+            collectingQuestion = true
             return
         }
+
+        val option = optionRegex.find(text)
+        if (option != null) {
+            collectingQuestion = false
+            val letter = option.groupValues[1][0]
+            val optionText = option.groupValues[2].trim()
+            val answers = currentAnswers
+            if (answers != null && answers.any { it.equals(optionText, ignoreCase = true) }) {
+                correctLetter = letter
+            }
+            // All three options are out and none matched: the answer list is missing or wrong.
+            if (letter == 'ⓒ' && correctLetter == null) reportMissingAnswer(answers != null)
+            return
+        }
+
+        if (collectingQuestion && text.isNotEmpty()) questionLines += text
+
         QuizAnswers.answersFor(text)?.let {
             currentAnswers = it
             correctLetter = null
-            correctText = null
         }
+    }
+
+    private fun reportMissingAnswer(knownQuestion: Boolean) {
+        if (!QuizHudAnswer.activeState.value) return
+        val question = questionLines.joinToString(" ").ifEmpty { "unknown question" }
+        val reason = if (knownQuestion) "none of the options matched answers in repo" else "question isn't in repo"
+        modMessage("§cERROR: No quiz answer found for §f\"$question\"§c ($reason).\n§7Try running§a /md quiz reload§7, or report it in our discord.")
     }
 
     private fun clearAnswer() {
         currentAnswers = null
         correctLetter = null
-        correctText = null
+        questionLines.clear()
+        collectingQuestion = false
     }
 
     private fun reset() {
